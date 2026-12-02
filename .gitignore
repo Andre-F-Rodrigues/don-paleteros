@@ -1,0 +1,44 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+artifacts/
+*.binlog
+
+## Test / coverage
+TestResults/
+*.trx
+coverage/
+
+## Node (Angular, fatia futura)
+web/**/node_modules/
+web/**/dist/
+web/**/.angular/
+
+## Secrets / env
+*.env
+.env.*
+appsettings.*.local.json
+secrets.json
+
+## Dados reais do cliente nunca entram no repositório
+dados-reais/
+
+## Editor / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+## Build do Angular (gerado por web/, servido pela API)
+src/DonPaleteros.Api/wwwroot/
+
+## Deploy: o .env real e os backups ficam só no servidor
+!deploy/.env.example
+deploy/backups/
+
+# Notas privadas do Claude Code: cliente, produção, decisões do negócio. Nunca no repositório.
+CLAUDE.local.md

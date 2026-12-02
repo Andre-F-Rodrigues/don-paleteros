@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DonPaleteros.Api/DonPaleteros.Api.csproj" />
+    <Project Path="src/DonPaleteros.Domain/DonPaleteros.Domain.csproj" />
+    <Project Path="src/DonPaleteros.Infrastructure/DonPaleteros.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DonPaleteros.Carga.Tests/DonPaleteros.Carga.Tests.csproj" />
+    <Project Path="tests/DonPaleteros.Domain.Tests/DonPaleteros.Domain.Tests.csproj" />
+    <Project Path="tests/DonPaleteros.Integration.Tests/DonPaleteros.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/DonPaleteros.Carga/DonPaleteros.Carga.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,120 @@
+# Produção: tudo num servidor só. Os segredos vêm do .env ao lado (cópia do .env.example, fora do Git).
+#
+#   docker compose up -d --build        sobe ou atualiza (as migrations rodam antes da API)
+#   docker compose run --rm backup agora   backup na hora, além do diário
+#   ./restaurar.sh backups/<arquivo>.dump  volta o banco a um backup
+#
+# Só o Caddy tem portas abertas. O Postgres e a API ficam na rede interna.
+name: don-paleteros
+
+# GSS desligado: o Npgsql tentaria Kerberos, que a imagem não tem, e deixaria um erro no log a cada conexão nova.
+x-banco: &banco
+  ConnectionStrings__DonPaleteros: "Host=postgres;Database=don_paleteros;Username=don_paleteros;Password=${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env};GSS Encryption Mode=Disable"
+
+services:
+  postgres:
+    image: postgres:18.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: don_paleteros
+      POSTGRES_USER: don_paleteros
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - banco:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U don_paleteros -d don_paleteros"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [interna]
+
+  # Aplica as migrations pendentes e sai. A API só sobe depois dele terminar bem.
+  migracoes:
+    image: don-paleteros:${VERSAO:-atual}
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    entrypoint: ["/app/efbundle"]
+    environment:
+      <<: *banco
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    networks: [interna]
+
+  api:
+    image: don-paleteros:${VERSAO:-atual}
+    restart: unless-stopped
+    environment:
+      <<: *banco
+      # Só vale com o banco sem nenhum usuário: cria o primeiro admin e depois é ignorado.
+      Admin__Email: ${ADMIN_EMAIL:-}
+      Admin__Senha: ${ADMIN_SENHA:-}
+      # A rede abaixo: só dela vêm o IP e o esquema reais (X-Forwarded-For e X-Forwarded-Proto).
+      Proxy__RedesConfiaveis__0: 172.30.70.0/24
+      # GC de estação: bem menos memória que o de servidor, e sobra para a carga de uma fábrica.
+      DOTNET_gcServer: "0"
+    # Teto da API num servidor de 1 GB: o GC se ajusta a ele, e um vazamento não derruba o Postgres.
+    mem_limit: 512m
+    volumes:
+      - chaves:/dados/chaves
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migracoes:
+        condition: service_completed_successfully
+    networks: [interna]
+
+  # HTTPS automático (Let's Encrypt) para o domínio do .env; com DOMINIO=localhost, um certificado local.
+  caddy:
+    image: caddy:2.11.8-alpine
+    restart: unless-stopped
+    ports:
+      - "${PORTA_HTTP:-80}:80"
+      - "${PORTA_HTTPS:-443}:443"
+      - "${PORTA_HTTPS:-443}:443/udp"
+    environment:
+      DOMINIO: ${DOMINIO:?defina DOMINIO no .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-dados:/data
+      - caddy-config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [interna]
+
+  # Um pg_dump por dia, depois das 3h de Madrid, guardado por 30 dias numa pasta do servidor.
+  backup:
+    image: postgres:18.6-alpine
+    restart: unless-stopped
+    entrypoint: ["sh", "/backup.sh"]
+    environment:
+      PGHOST: postgres
+      PGDATABASE: don_paleteros
+      PGUSER: don_paleteros
+      PGPASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      DIAS_GUARDADOS: ${DIAS_DE_BACKUP:-30}
+    volumes:
+      - ./backup.sh:/backup.sh:ro
+      - ${PASTA_DOS_BACKUPS:-./backups}:/backups
+    # Depois das migrations: na primeira subida, o backup do dia sairia de um banco ainda vazio.
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migracoes:
+        condition: service_completed_successfully
+    networks: [interna]
+
+networks:
+  interna:
+    ipam:
+      config:
+        - subnet: 172.30.70.0/24
+
+volumes:
+  banco:
+  chaves:
+  caddy-dados:
+  caddy-config:

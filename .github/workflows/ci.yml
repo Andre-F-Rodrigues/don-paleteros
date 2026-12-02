@@ -1,0 +1,57 @@
+# Roda a cada push e pull request: os testes do back (com um Postgres de verdade pelo Testcontainers), os testes e
+# o build da tela, e o shellcheck dos scripts de deploy. As versões são as mesmas do Dockerfile e do CLAUDE.md.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: API (.NET)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.400
+      - run: dotnet build --configuration Release
+      - run: dotnet test tests/DonPaleteros.Domain.Tests --no-build --configuration Release
+      - run: dotnet test tests/DonPaleteros.Carga.Tests --no-build --configuration Release
+      # O runner já tem Docker: o Testcontainers sobe o Postgres sozinho.
+      - run: dotnet test tests/DonPaleteros.Integration.Tests --no-build --configuration Release
+
+  web:
+    name: Web (Angular)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.13.1
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      # Sem scripts de instalação, como no desenvolvimento e no Dockerfile: o build não precisa deles.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx ng test --watch=false
+      - run: npx ng build
+
+  scripts:
+    name: Deploy scripts (shellcheck)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:v0.10.0 deploy/*.sh

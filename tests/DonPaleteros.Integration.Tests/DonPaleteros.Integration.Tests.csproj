@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Para abrir o Excel gerado e conferir as células. -->
+    <PackageReference Include="ClosedXML" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DonPaleteros.Api\DonPaleteros.Api.csproj" />
+    <ProjectReference Include="..\..\src\DonPaleteros.Infrastructure\DonPaleteros.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\tools\DonPaleteros.Carga\DonPaleteros.Carga.csproj" />
+  </ItemGroup>
+
+</Project>

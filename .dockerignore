@@ -1,0 +1,20 @@
+# Só o que o build precisa. Dados reais do cliente e segredos nunca entram na imagem.
+**/bin/
+**/obj/
+**/node_modules/
+**/.angular/
+web/dist/
+src/DonPaleteros.Api/wwwroot/
+dados-reais/
+deploy/
+tests/
+tools/
+.git/
+.vs/
+.vscode/
+.idea/
+**/*.env
+**/.env.*
+**/secrets.json
+**/appsettings.*.local.json
+**/appsettings.Development.json

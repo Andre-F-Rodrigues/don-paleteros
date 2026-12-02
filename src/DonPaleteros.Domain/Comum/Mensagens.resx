@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="TituloDadosInvalidos" xml:space="preserve"><value>Datos inválidos</value></data>
+  <data name="TituloRegraDeNegocio" xml:space="preserve"><value>Regla de negocio</value></data>
+  <data name="TituloRepetido" xml:space="preserve"><value>Registro repetido</value></data>
+  <data name="TituloNaoEncontrado" xml:space="preserve"><value>No encontrado</value></data>
+  <data name="TituloNaoAutorizado" xml:space="preserve"><value>No autorizado</value></data>
+  <data name="TituloContaBloqueada" xml:space="preserve"><value>Cuenta bloqueada</value></data>
+  <data name="DadosIlegiveis" xml:space="preserve"><value>No se pudieron leer los datos enviados.</value></data>
+  <data name="DadosInvalidos" xml:space="preserve"><value>Datos inválidos.</value></data>
+  <data name="RegistroRepetido" xml:space="preserve"><value>Ya existe un registro con ese nombre.</value></data>
+  <data name="RotaDaApiNaoExiste" xml:space="preserve"><value>Esta ruta de la API no existe.</value></data>
+  <data name="LoginIncorreto" xml:space="preserve"><value>Correo o contraseña incorrectos.</value></data>
+  <data name="ContaBloqueada" xml:space="preserve"><value>Demasiados intentos fallidos. Inténtelo de nuevo dentro de 15 minutos.</value></data>
+  <data name="FaltaSenhaAtual" xml:space="preserve"><value>Falta la contraseña actual.</value></data>
+  <data name="FaltaSenhaNova" xml:space="preserve"><value>Falta la contraseña nueva.</value></data>
+  <data name="FaltaSenha" xml:space="preserve"><value>Falta la contraseña.</value></data>
+  <data name="FaltaNome" xml:space="preserve"><value>Falta el nombre.</value></data>
+  <data name="FaltaEmail" xml:space="preserve"><value>Falta el correo.</value></data>
+  <data name="UsuarioEmailRepetido" xml:space="preserve"><value>Ya existe un usuario con ese correo.</value></data>
+  <data name="EmailInvalido" xml:space="preserve"><value>El correo no es válido.</value></data>
+  <data name="SenhaCurta" xml:space="preserve"><value>La contraseña debe tener al menos {0} caracteres.</value></data>
+  <data name="SenhaAtualErrada" xml:space="preserve"><value>La contraseña actual no es correcta.</value></data>
+  <data name="NomeLongo" xml:space="preserve"><value>El nombre puede tener como máximo {0} caracteres.</value></data>
+  <data name="UltimoAdminPerfil" xml:space="preserve"><value>No se puede quitar el perfil de administrador al último administrador activo.</value></data>
+  <data name="UltimoAdminDesativar" xml:space="preserve"><value>No se puede desactivar al último administrador activo.</value></data>
+  <data name="PerfilInvalido" xml:space="preserve"><value>El perfil debe ser uno de estos: {0}.</value></data>
+  <data name="UsuarioNaoExiste" xml:space="preserve"><value>El usuario {0} no existe.</value></data>
+  <data name="FornecedorNaoExiste" xml:space="preserve"><value>El proveedor {0} no existe.</value></data>
+  <data name="IngredienteNaoExiste" xml:space="preserve"><value>El ingrediente {0} no existe.</value></data>
+  <data name="ProdutoNaoExiste" xml:space="preserve"><value>El producto {0} no existe.</value></data>
+  <data name="LoteNaoExiste" xml:space="preserve"><value>El lote {0} no existe.</value></data>
+  <data name="ReceitaNaoExiste" xml:space="preserve"><value>La receta {0} no existe.</value></data>
+  <data name="IngredientesInexistentes" xml:space="preserve"><value>Ingredientes que no existen: {0}.</value></data>
+  <data name="LotesInexistentes" xml:space="preserve"><value>Lotes que no existen: {0}.</value></data>
+  <data name="FaltaNomeFornecedor" xml:space="preserve"><value>Falta el nombre del proveedor.</value></data>
+  <data name="FaltaNomeIngrediente" xml:space="preserve"><value>Falta el nombre del ingrediente.</value></data>
+  <data name="FaltaCodigoLote" xml:space="preserve"><value>Falta el código del lote.</value></data>
+  <data name="FaltaDescricaoProduto" xml:space="preserve"><value>Falta la descripción del producto.</value></data>
+  <data name="FaltaNomeEquipamento" xml:space="preserve"><value>Falta el nombre del equipo.</value></data>
+  <data name="FaltaNomeReceita" xml:space="preserve"><value>Falta el nombre de la receta.</value></data>
+  <data name="FaltaValidadeLote" xml:space="preserve"><value>Falta la fecha de caducidad del lote.</value></data>
+  <data name="AnoValidadeInvalido" xml:space="preserve"><value>El año de caducidad {0} no es válido.</value></data>
+  <data name="MesValidadeInvalido" xml:space="preserve"><value>El mes de caducidad {0} no es válido.</value></data>
+  <data name="DataValidadeInexistente" xml:space="preserve"><value>La fecha de caducidad {0:00}/{1:00}/{2} no existe.</value></data>
+  <data name="LoteJaEsgotadoEm" xml:space="preserve"><value>El lote {0} ya se marcó como terminado el {1:dd/MM/yyyy}.</value></data>
+  <data name="LoteEsgotadoAntesDaEntrada" xml:space="preserve"><value>El lote {0} no puede terminarse antes de su entrada ({1:dd/MM/yyyy}).</value></data>
+  <data name="LoteDeOutroIngrediente" xml:space="preserve"><value>El lote {0} no es de este ingrediente.</value></data>
+  <data name="LoteJaEsgotado" xml:space="preserve"><value>El lote {0} ya se marcó como terminado.</value></data>
+  <data name="LoteVencido" xml:space="preserve"><value>El lote {0} caducó el {1}.</value></data>
+  <data name="DiaSemTemperaturas" xml:space="preserve"><value>La producción solo empieza con las temperaturas de los equipos anotadas.</value></data>
+  <data name="TemperaturaRepetida" xml:space="preserve"><value>El mismo equipo tiene dos temperaturas.</value></data>
+  <data name="MaterialRepetido" xml:space="preserve"><value>El mismo material tiene dos lotes.</value></data>
+  <data name="DiaJaExiste" xml:space="preserve"><value>Ya hay un día de producción el {0:dd/MM/yyyy}.</value></data>
+  <data name="SemDiaNaData" xml:space="preserve"><value>No hay día de producción el {0:dd/MM/yyyy}.</value></data>
+  <data name="FaltaTemperaturaDe" xml:space="preserve"><value>Falta la temperatura de: {0}.</value></data>
+  <data name="AlertaMaterialSemLote" xml:space="preserve"><value>{0} sin lote registrado: el día se abrió sin él.</value></data>
+  <data name="SaboresSemTerminar" xml:space="preserve"><value>Todavía hay sabores sin terminar: {0}.</value></data>
+  <data name="FaltaLimpeza" xml:space="preserve"><value>Falta marcar la limpieza de: {0}.</value></data>
+  <data name="DiaSemTanda" xml:space="preserve"><value>El día {0:dd/MM/yyyy} no tiene la tanda {1}.</value></data>
+  <data name="DiaJaFechado" xml:space="preserve"><value>El día {0:dd/MM/yyyy} ya está cerrado.</value></data>
+  <data name="ReceitaDesativada" xml:space="preserve"><value>La receta {0} está desactivada.</value></data>
+  <data name="IngredienteComDoisLotes" xml:space="preserve"><value>El mismo ingrediente tiene dos lotes.</value></data>
+  <data name="IngredientesForaDaReceita" xml:space="preserve"><value>Ingredientes que no están en la receta: {0}.</value></data>
+  <data name="FaltaEscolherLotes" xml:space="preserve"><value>Falta elegir el lote de los ingredientes: {0}.</value></data>
+  <data name="ReceitaNaoPasteuriza" xml:space="preserve"><value>La receta {0} no se pasteuriza.</value></data>
+  <data name="ReceitaPasteurizaSemPh" xml:space="preserve"><value>La receta {0} se pasteuriza: el pH no se aplica.</value></data>
+  <data name="PhInvalido" xml:space="preserve"><value>El pH {0} no es válido: debe estar entre 0 y 14.</value></data>
+  <data name="PhAcimaSemJustificativa" xml:space="preserve"><value>El pH {0} supera {1}: escriba la justificación, con al menos {2} caracteres.</value></data>
+  <data name="SemPasteurizarSemMotivo" xml:space="preserve"><value>Sin pasteurizar, escriba el motivo, con al menos {0} caracteres.</value></data>
+  <data name="PhNaoMedidoSemMotivo" xml:space="preserve"><value>Sin medir el pH, escriba el motivo, con al menos {0} caracteres.</value></data>
+  <data name="QuantidadeProduzidaInvalida" xml:space="preserve"><value>La cantidad de paletas producidas debe ser mayor que cero.</value></data>
+  <data name="FaltaPasteurizacaoParaTerminar" xml:space="preserve"><value>Antes de terminar {0}, falta registrar la pasteurización.</value></data>
+  <data name="FaltaPhParaTerminar" xml:space="preserve"><value>Antes de terminar {0}, falta registrar el pH.</value></data>
+  <data name="SaborJaTerminado" xml:space="preserve"><value>El sabor {0} (tanda {1}) ya está terminado.</value></data>
+  <data name="QuantidadeIngredienteInvalida" xml:space="preserve"><value>La cantidad de cada ingrediente debe ser mayor que cero.</value></data>
+  <data name="ReceitaSemVersao" xml:space="preserve"><value>La receta {0} no tiene la versión {1}.</value></data>
+  <data name="ReceitaJaDesativada" xml:space="preserve"><value>La receta {0} ya está desactivada.</value></data>
+  <data name="ReceitaJaAtiva" xml:space="preserve"><value>La receta {0} ya está activa.</value></data>
+  <data name="RendimentoInvalido" xml:space="preserve"><value>El rendimiento por receta debe ser mayor que cero.</value></data>
+  <data name="ReceitaSemIngredientes" xml:space="preserve"><value>La receta necesita al menos un ingrediente.</value></data>
+  <data name="IngredienteRepetidoNaEtapa" xml:space="preserve"><value>El mismo ingrediente aparece dos veces en la misma etapa.</value></data>
+  <data name="NumeroDeReceitasInvalido" xml:space="preserve"><value>El número de recetas debe ser mayor que cero.</value></data>
+  <data name="PeriodoInvertido" xml:space="preserve"><value>La fecha final es anterior a la inicial.</value></data>
+  <data name="PeriodoLongo" xml:space="preserve"><value>El período puede tener como máximo {0} días.</value></data>
+</root>

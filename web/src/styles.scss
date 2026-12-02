@@ -1,0 +1,188 @@
+@use '@angular/material' as mat;
+
+// As cores saem da Carta de Sabores e da própria paleta: o verde da marca, a madeira do palito, o branco frio
+// do congelador. Fresa só para o que pede atenção, kiwi só para o que terminou bem.
+// A fonte (Atkinson Hyperlegible, feita para leitura fácil) vem no pacote do app, pelo angular.json: não baixa
+// nada da internet. A versão Mono é para lote, temperatura e pH, onde cada caractere conta.
+:root {
+  --dp-verde: #12301f;
+  --dp-verde-claro: #e3ece7;
+  --dp-madeira: #d8b88a;
+  --dp-madeira-tinta: #3b2a14;
+  --dp-gelo: #f5f7f6;
+  --dp-branco: #ffffff;
+  --dp-borda: #c9d3ce;
+  --dp-texto: #12301f;
+  --dp-texto-suave: #3d5247;
+  --dp-fresa: #b3253a;
+  --dp-fresa-fundo: #fbe9ec;
+  --dp-kiwi: #3f6b12;
+  --dp-kiwi-fundo: #eaf3de;
+
+  --dp-fonte: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --dp-fonte-numeros: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --dp-raio: 14px;
+  --dp-alvo: 56px; // o menor botão: dá para acertar com luva
+}
+
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$green-palette,
+        tertiary: mat.$green-palette,
+      ),
+      typography: (
+        plain-family: (
+          Atkinson Hyperlegible,
+          system-ui,
+          sans-serif,
+        ),
+        brand-family: (
+          Atkinson Hyperlegible,
+          system-ui,
+          sans-serif,
+        ),
+      ),
+      density: 0,
+    )
+  );
+
+  // O Material passa a usar as cores da marca, e não as da paleta genérica acima.
+  --mat-sys-primary: var(--dp-verde);
+  --mat-sys-on-primary: var(--dp-branco);
+  --mat-sys-error: var(--dp-fresa);
+  --mat-sys-surface: var(--dp-branco);
+  --mat-sys-surface-container-low: var(--dp-gelo);
+  --mat-sys-on-surface: var(--dp-texto);
+  --mat-sys-on-surface-variant: var(--dp-texto-suave);
+  --mat-sys-outline: #7f948a;
+  --mat-sys-outline-variant: var(--dp-borda);
+  --mat-sys-tertiary: var(--dp-kiwi);
+
+  // Letra maior que o padrão em tudo: quem usa tem pressa, luva e às vezes os óculos longe.
+  --mat-sys-body-large-size: 1.125rem;
+  --mat-sys-body-large-line-height: 1.5;
+  --mat-sys-label-large-size: 1.0625rem;
+  --mat-sys-label-large-weight: 700;
+
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 12px,
+      outlined-container-shape: 12px,
+      text-container-shape: 12px,
+      protected-container-shape: 12px,
+      outlined-outline-color: var(--dp-verde),
+      outlined-outline-width: 2px,
+    )
+  );
+  @include mat.card-overrides(
+    (
+      outlined-container-shape: var(--dp-raio),
+      outlined-outline-color: var(--dp-borda),
+    )
+  );
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--dp-gelo);
+  color: var(--dp-texto);
+  font-family: var(--dp-fonte);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--dp-fonte);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+// Alvos de toque grandes: o tablet fica na cozinha e às vezes é usado com luva.
+.botao-grande.mat-mdc-button-base {
+  min-height: var(--dp-alvo);
+  font-size: 1.125rem;
+  padding-inline: 28px;
+}
+
+.numero {
+  font-family: var(--dp-fonte-numeros);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.erro {
+  color: var(--dp-fresa);
+  font-weight: 700;
+}
+
+// Com a letra maior, o rótulo flutuante de um campo preenchido sobe mais por cima da própria borda e cobria a
+// dica do campo de cima ("Debe ser 5,5 o menos." sob o rótulo da justificativa). A folga embaixo da dica evita isso.
+.mat-mdc-form-field-subscript-wrapper {
+  margin-bottom: 14px;
+}
+
+// "Deu certo", em verde: depois de guardar algo, diz o quê ("pH guardado.").
+.aviso-ok {
+  margin: 0;
+  padding: 12px 16px;
+  border: 2px solid var(--dp-kiwi);
+  border-radius: 12px;
+  background: var(--dp-kiwi-fundo);
+  color: var(--dp-kiwi);
+  font-weight: 700;
+}
+
+// O botão principal da tela. No celular fica preso embaixo, logo acima da navegação, sempre à mão;
+// a partir de 840px, no fim do conteúdo.
+.barra-de-acao {
+  position: sticky;
+  bottom: calc(68px + env(safe-area-inset-bottom));
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  margin: 16px -16px 0;
+  padding: 12px 16px;
+  background: var(--dp-gelo);
+  border-top: 1.5px solid var(--dp-borda);
+}
+@media (min-width: 840px) {
+  .barra-de-acao {
+    position: static;
+    margin: 24px 0 0;
+    padding: 0;
+    border-top: 0;
+    background: none;
+  }
+}
+
+// Um título de tela com a linha pequena em cima ("Sabor en curso" / "Fresa").
+.chapeu {
+  margin: 0 0 2px;
+  color: var(--dp-texto-suave);
+  font-size: 1rem;
+}
+
+// O foco do teclado sempre visível (computador), com folga para não sumir dentro do botão verde.
+:focus-visible {
+  outline: 3px solid var(--dp-verde);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

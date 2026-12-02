@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- Admin:Email e Admin:Senha do primeiro admin ficam aqui em desenvolvimento, fora do repositório. -->
+    <UserSecretsId>dc76a76b-5b6b-4af8-b3d3-b23ef44edafc</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DonPaleteros.Infrastructure\DonPaleteros.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Gera o documento OpenAPI da API; servido só em Development. -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <!-- Relatórios: o PDF do dia (licença Community, faturamento abaixo de US$ 1 milhão) e o Excel (MIT). -->
+    <PackageReference Include="QuestPDF" />
+    <PackageReference Include="ClosedXML" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Só para o dotnet-ef gerar as migrations com a API como projeto de inicialização. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Carga inicial das receitas reais a partir de um JSON fora do Git (dados-reais/), pela API. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>DonPaleteros.Carga</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Só pelos enums (unidade, categoria, etapa): a carga não fala com o banco. -->
+    <ProjectReference Include="..\..\src\DonPaleteros.Domain\DonPaleteros.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

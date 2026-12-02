@@ -1,0 +1,16 @@
+# O Caddy pede e renova sozinho o certificado do domínio. Ele mesmo manda à API o X-Forwarded-For com o IP
+# de quem conectou (ignorando o que o cliente mandar) e o X-Forwarded-Proto https.
+{$DOMINIO} {
+	encode zstd gzip
+
+	reverse_proxy api:8080
+
+	header {
+		# Só HTTPS daqui para a frente, por um ano.
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+}
